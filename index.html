@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CivicPulse - Public Grievance Tracking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+
+<div class="mobile-app-wrapper" id="appRoot">
+    <div class="app-container">
+        
+        <!-- =======================
+             VIEW: LOGIN
+             ======================= -->
+        <main id="view-login" class="page-view active" role="main" aria-label="Login Authentication">
+            <div class="login-layout">
+                <div class="login-hero" aria-hidden="true">
+                    <div class="hero-content">
+                        <h1>CivicPulse</h1>
+                        <p>Empowering citizens to build better cities, together.</p>
+                        <ul class="hero-features">
+                            <li><i class="ph-fill ph-check-circle"></i> Instant Issue Reporting</li>
+                            <li><i class="ph-fill ph-check-circle"></i> Direct Authority Communication</li>
+                            <li><i class="ph-fill ph-check-circle"></i> Live Status Tracking</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="login-form-area">
+                    <div class="login-box" role="form" aria-labelledby="loginHeading">
+                        <div class="mobile-logo-header" aria-hidden="true">
+                            <i class="ph-fill ph-buildings"></i>
+                            <h2>CivicPulse</h2>
+                        </div>
+                        <h3 id="loginHeading">Welcome Back 👋</h3>
+                        <p class="login-sub">Please enter your details to sign in.</p>
+                        
+                        <div class="input-glass mt-4">
+                            <i class="ph-fill ph-user" aria-hidden="true"></i>
+                            <input type="text" placeholder="Enter any ID or Email..." id="loginEmail" aria-label="User ID or Email" tabindex="0">
+                        </div>
+                        
+                        <div class="input-glass mt-4">
+                            <i class="ph-fill ph-lock-key" aria-hidden="true"></i>
+                            <input type="password" placeholder="Enter any password..." id="loginPass" aria-label="Password" tabindex="0">
+                        </div>
+                        
+                        <div class="login-options mt-4">
+                            <label><input type="checkbox" aria-label="Remember me" tabindex="0"> Remember me</label>
+                            <a href="#" tabindex="0">Forgot password?</a>
+                        </div>
+                        
+                        <button class="btn-primary block mt-4" id="doLoginBtn" aria-label="Sign In Button" tabindex="0">Sign In</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- =======================
+             VIEW: HOME 
+             ======================= -->
+        <main id="view-home" class="page-view" role="main" aria-label="Home Dashboard">
+            <header class="app-header" role="banner">
+                <h2>CivicPulse Overview</h2>
+                <button class="icon-btn-round" aria-label="Notifications" tabindex="0"><i class="ph-fill ph-bell"></i><span class="notification-dot"></span></button>
+            </header>
+            
+            <div class="page-content">
+                <div class="content-wrapper">
+                    
+                    <div class="search-box">
+                        <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+                        <input type="text" placeholder="Search issues, categories, or areas..." aria-label="Search" tabindex="0">
+                    </div>
+
+                    <div class="banner-card" role="region" aria-label="Government Announcement">
+                        <div class="banner-content">
+                            <h3>Clean City Drive 2026</h3>
+                            <p>Join the movement this weekend. Every pair of hands helps build a cleaner district!</p>
+                            <span class="badge yellow">Gov Announcement</span>
+                        </div>
+                        <img src="https://cdn-icons-png.flaticon.com/512/3050/3050519.png" alt="Earth Graphic" style="filter: drop-shadow(0 0 10px rgba(0,0,0,0.5));">
+                    </div>
+
+                    <div class="grid-layout-2">
+                        <div class="layout-cell" role="region" aria-label="Quick Actions">
+                            <div class="quick-actions-grid">
+                                <div class="action-card" onclick="app.navigate('view-report')" role="button" tabindex="0" aria-label="Report New Issue">
+                                    <div class="icon-circle primary" aria-hidden="true"><i class="ph-fill ph-plus-circle"></i></div>
+                                    <span>Report</span>
+                                </div>
+                                <div class="action-card" onclick="app.navigate('view-complaints')" role="button" tabindex="0" aria-label="Track Complaints">
+                                    <div class="icon-circle emerald" aria-hidden="true"><i class="ph-fill ph-check-square-offset"></i></div>
+                                    <span>Track</span>
+                                </div>
+                                <div class="action-card" onclick="app.navigate('view-dashboard')" role="button" tabindex="0" aria-label="Nearby Issues">
+                                    <div class="icon-circle orange" aria-hidden="true"><i class="ph-fill ph-map-pin"></i></div>
+                                    <span>Nearby</span>
+                                </div>
+                                <div class="action-card" role="button" tabindex="0" aria-label="Helpline Call">
+                                    <div class="icon-circle purple" aria-hidden="true"><i class="ph-fill ph-phone-call"></i></div>
+                                    <span>Helpline</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="layout-cell" role="region" aria-label="Trending Complaints Near You">
+                            <div class="section-title">
+                                <h4>Trending Near You</h4>
+                                <a href="#" tabindex="0">See all</a>
+                            </div>
+                            <div class="trending-list">
+                                <div class="trend-item" onclick="app.openDetail()" role="button" tabindex="0" aria-label="View Massive Pothole on 5th Ave">
+                                    <div class="trend-icon red" aria-hidden="true"><i class="ph-fill ph-road-horizon"></i></div>
+                                    <div class="trend-info">
+                                        <h5>Massive Pothole on 5th Ave</h5>
+                                        <p>12 reports &bull; Downtown</p>
+                                    </div>
+                                    <i class="ph-bold ph-caret-right" aria-hidden="true"></i>
+                                </div>
+                                <div class="trend-item" onclick="app.openDetail()" role="button" tabindex="0" aria-label="View Main Pipe Burst">
+                                    <div class="trend-icon blue" aria-hidden="true"><i class="ph-fill ph-drop"></i></div>
+                                    <div class="trend-info">
+                                        <h5>Main Pipe Burst</h5>
+                                        <p>8 reports &bull; Westside</p>
+                                    </div>
+                                    <i class="ph-bold ph-caret-right" aria-hidden="true"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- =======================
+             VIEW: REPORT ISSUE 
+             ======================= -->
+        <main id="view-report" class="page-view" role="main" aria-label="New Report Form">
+            <header class="app-header" role="banner">
+                <h2>New Report</h2>
+            </header>
+            
+            <div class="page-content">
+                <div class="content-wrapper step-form">
+                    <div class="step-indicator" aria-hidden="true">
+                        <div class="step active">1</div>
+                        <div class="step-line"></div>
+                        <div class="step">2</div>
+                        <div class="step-line"></div>
+                        <div class="step">3</div>
+                    </div>
+
+                    <form id="reportForm" aria-labelledby="reportHeading">
+                        <h3 id="reportHeading" class="sr-only" aria-hidden="true" style="display:none;">Fill the report</h3>
+                        <div class="grid-form">
+                            <div>
+                                <div class="form-section" role="group" aria-label="Category Selection">
+                                    <label>1. Select Category</label>
+                                    <div class="category-grid">
+                                        <div class="cat-card active" role="button" tabindex="0" aria-pressed="true" aria-label="Category Road"><i class="ph-fill ph-road-horizon"></i> Road</div>
+                                        <div class="cat-card" role="button" tabindex="0" aria-pressed="false" aria-label="Category Water"><i class="ph-fill ph-drop"></i> Water</div>
+                                        <div class="cat-card" role="button" tabindex="0" aria-pressed="false" aria-label="Category Power"><i class="ph-fill ph-lightning"></i> Power</div>
+                                        <div class="cat-card" role="button" tabindex="0" aria-pressed="false" aria-label="Category Waste"><i class="ph-fill ph-trash"></i> Waste</div>
+                                    </div>
+                                </div>
+
+                                <div class="form-section">
+                                    <label>2. Location</label>
+                                    <div class="location-picker">
+                                        <i class="ph-fill ph-crosshair" aria-hidden="true"></i>
+                                        <input type="text" value="San Jose City Center, CA" readonly aria-label="Current Location">
+                                        <button type="button" class="edit-btn" tabindex="0" aria-label="Edit Location">Edit</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <div class="form-section">
+                                    <label>3. Upload Media</label>
+                                    <div class="media-upload" role="button" tabindex="0" aria-label="Upload Photo or Video">
+                                        <i class="ph-fill ph-camera-plus" aria-hidden="true"></i>
+                                        <p>Tap to snap photo or browse gallery</p>
+                                    </div>
+                                </div>
+
+                                <div class="form-section" role="group" aria-label="Priority Selection">
+                                    <label>Priority</label>
+                                    <div class="priority-chips">
+                                        <div class="p-chip" role="button" tabindex="0" aria-pressed="false">Low</div>
+                                        <div class="p-chip active" role="button" tabindex="0" aria-pressed="true">Medium</div>
+                                        <div class="p-chip" role="button" tabindex="0" aria-pressed="false">High</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <label>Description</label>
+                            <textarea placeholder="Describe the issue..." aria-label="Issue Description" tabindex="0"></textarea>
+                        </div>
+
+                        <button type="button" class="btn-primary block" id="submitReportBtn" tabindex="0" aria-label="Submit Issue Report">Encrypt & Submit Report</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+
+        <!-- =======================
+             VIEW: MY COMPLAINTS 
+             ======================= -->
+        <main id="view-complaints" class="page-view" role="main" aria-label="My Grievances List">
+            <header class="app-header" role="banner">
+                <h2>My Grievances</h2>
+            </header>
+            
+            <div class="tabs-header-wrapper" role="tablist">
+                <div class="content-wrapper" style="padding: 0;">
+                    <div class="tabs-header">
+                        <div class="tab active" data-tab="active" role="tab" tabindex="0" aria-selected="true" aria-controls="tabpanel-pending">Pending</div>
+                        <div class="tab" data-tab="progress" role="tab" tabindex="0" aria-selected="false" aria-controls="tabpanel-progress">In Progress</div>
+                        <div class="tab" data-tab="resolved" role="tab" tabindex="0" aria-selected="false" aria-controls="tabpanel-resolved">Resolved</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-content" role="tabpanel" id="tabpanel-pending">
+                <div class="content-wrapper align-center-content">
+                    <div class="complaints-list">
+                        <!-- Filled images with valid URLs, thematic status classes applied! -->
+                        <div class="c-card" onclick="app.openDetail()" role="button" tabindex="0" aria-label="Complaint: Deep Pothole near Central">
+                            <div class="c-image">
+                                <img src="https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=500&q=80" alt="Photograph of a dangerous pothole">
+                                <span class="tag-status status-pending floating-status">Pending</span>
+                            </div>
+                            <div class="c-body">
+                                <div class="c-top">
+                                    <span class="tag-cat tag-red">Roads</span>
+                                </div>
+                                <h4>Deep Pothole near Central</h4>
+                                <p class="c-meta"><i class="ph-fill ph-map-pin" aria-hidden="true"></i> 12 Central Ave &bull; Oct 24</p>
+                            </div>
+                        </div>
+                        
+                        <div class="c-card" onclick="app.openDetail()" role="button" tabindex="0" aria-label="Complaint: Broken Hydrant Leak">
+                            <div class="c-image">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Broken_Fire_Hydrant.jpg/800px-Broken_Fire_Hydrant.jpg" alt="Photograph of a broken fire hydrant leaking water">
+                                <span class="tag-status status-progress floating-status">In Progress</span>
+                            </div>
+                            <div class="c-body">
+                                <div class="c-top">
+                                    <span class="tag-cat tag-blue">Water</span>
+                                </div>
+                                <h4>Broken Hydrant Leak</h4>
+                                <p class="c-meta"><i class="ph-fill ph-map-pin" aria-hidden="true"></i> 89 Elm St &bull; Oct 20</p>
+                            </div>
+                        </div>
+
+                         <div class="c-card" onclick="app.openDetail()" role="button" tabindex="0" aria-label="Complaint: Missed Trash Collection">
+                            <div class="c-image">
+                                <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=500&q=80" alt="Photograph of overflowing garbage bin">
+                                <span class="tag-status status-done floating-status">Resolved</span>
+                            </div>
+                            <div class="c-body">
+                                <div class="c-top">
+                                    <span class="tag-cat tag-purple">Sanitation</span>
+                                </div>
+                                <h4>Missed Trash Collection</h4>
+                                <p class="c-meta"><i class="ph-fill ph-map-pin" aria-hidden="true"></i> 101 Pine St &bull; Oct 10</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- =======================
+             VIEW: COMPLAINT DETAIL (Overlay)
+             ======================= -->
+        <div id="view-detail" class="page-view overlay-view" role="dialog" aria-label="Complaint Full Details">
+            <header class="app-header transparent">
+                <button class="back-btn icon-btn-round" onclick="app.closeDetail()" aria-label="Go Back" tabindex="0"><i class="ph-bold ph-arrow-left"></i></button>
+                <h2>Issue Details</h2>
+                <button class="icon-btn-round" aria-label="More Options" tabindex="0"><i class="ph-bold ph-dots-three-vertical"></i></button>
+            </header>
+            
+            <div class="detail-hero-img" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=800&q=80" alt="Pothole zoomed in view">
+                <div class="status-badge top-right status-pending tag-status">Pending</div>
+            </div>
+
+            <div class="detail-content" tabindex="0">
+                <h3 class="detail-title">Deep Pothole near Central</h3>
+                <p class="detail-location"><i class="ph-fill ph-map-pin" aria-hidden="true"></i> 12 Central Ave, Downtown</p>
+                <div class="detail-desc">
+                    <p>There is a massive pothole that has been causing tire damage to multiple cars over the last few days. Needs urgent filling before the weather turns bad tomorrow.</p>
+                </div>
+
+                <div class="divider" aria-hidden="true"></div>
+
+                <h4>Status Timeline</h4>
+                <div class="timeline-ui" role="list">
+                    <!-- Themed Status Pipeline -->
+                    <div class="tl-item completed status-node-1" role="listitem">
+                        <div class="tl-icon"><i class="ph-bold ph-check" aria-hidden="true"></i></div>
+                        <div class="tl-content">
+                            <h5>Submitted</h5>
+                            <p>Oct 24, 09:30 AM</p>
+                        </div>
+                    </div>
+                    <div class="tl-item completed status-node-2" role="listitem">
+                        <div class="tl-icon"><i class="ph-bold ph-buildings" aria-hidden="true"></i></div>
+                        <div class="tl-content">
+                            <h5>Assigned to Public Works</h5>
+                            <p>Oct 24, 11:15 AM</p>
+                        </div>
+                    </div>
+                    <div class="tl-item active status-node-3" role="listitem" aria-current="step">
+                        <div class="tl-icon"><i class="ph-bold ph-wrench" aria-hidden="true"></i></div>
+                        <div class="tl-content">
+                            <h5>In Progress</h5>
+                            <p>Pending team arrival</p>
+                        </div>
+                    </div>
+                    <div class="tl-item status-node-4" role="listitem">
+                        <div class="tl-icon"><i class="ph-bold ph-flag-checkered" aria-hidden="true"></i></div>
+                        <div class="tl-content">
+                            <h5>Completed</h5>
+                            <p>Awaiting resolution</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons mt-4 flex-gap">
+                    <button class="btn-outline flex-1" tabindex="0" aria-label="Chat with representative"><i class="ph-fill ph-chat-circle-text"></i> Chat</button>
+                    <button class="btn-outline flex-1" tabindex="0" aria-label="Reopen this issue ticket"><i class="ph-bold ph-arrows-clockwise"></i> Reopen</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- =======================
+             VIEW: DASHBOARD
+             ======================= -->
+        <main id="view-dashboard" class="page-view" role="main" aria-label="Analytics Dashboard">
+            <header class="app-header" role="banner">
+                <h2>Dashboard Analytics</h2>
+            </header>
+            <div class="page-content">
+                <div class="content-wrapper align-center-content">
+                    
+                    <div class="dashboard-grid">
+                        <div class="stats-row" role="region" aria-label="Key Statistics">
+                            <div class="s-card" tabindex="0">
+                                <div>
+                                    <p>Total Filed</p>
+                                    <h2>12</h2>
+                                </div>
+                                <div class="chart-mini" aria-label="Trend up 3 this week"><i class="ph-fill ph-trend-up"></i> +3 This week</div>
+                            </div>
+                            <div class="s-card" tabindex="0">
+                                <div>
+                                    <p>Resolution Rate</p>
+                                    <h2>85%</h2>
+                                </div>
+                                <div class="chart-progress" aria-label="85 percent resolved">
+                                    <div class="progress-bar"><div class="fill" style="width: 85%;"></div></div>
+                                </div>
+                            </div>
+                            <div class="s-card" tabindex="0">
+                                <div>
+                                    <p>Avg Response</p>
+                                    <h2>4 Hrs</h2>
+                                </div>
+                                <div class="chart-mini" aria-label="Metric is faster than average"><i class="ph-fill ph-clock"></i> Faster than avg</div>
+                            </div>
+                        </div>
+
+                        <div class="full-map-card mt-4" role="region" aria-label="Interactive Map">
+                            <div class="card-header">
+                                <div>
+                                    <h4>Community Heatmap</h4>
+                                    <p class="text-sm text-gray mt-1">Live tracking of reported issues</p>
+                                </div>
+                                <button class="btn-sm" tabindex="0" aria-label="Filter Map Categories"><i class="ph-bold ph-funnel"></i> Category Filter</button>
+                            </div>
+                            <div class="map-wrapper" aria-hidden="true">
+                                <div class="map-bg" style="background: url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1000&q=80') center/cover; filter: grayscale(1) invert(0.8) sepia(1) hue-rotate(140deg) saturate(3);"></div>
+                                <div class="map-overlay-dark"></div>
+                                
+                                <div class="map-pin red pulse" style="top:35%; left:45%;"><i class="ph-fill ph-map-pin"></i></div>
+                                <div class="map-pin blue" style="top:55%; left:30%;"><i class="ph-fill ph-map-pin"></i></div>
+                                <div class="map-pin yellow pulse" style="top:60%; left:65%;"><i class="ph-fill ph-map-pin"></i></div>
+                                <div class="map-pin default" style="top:25%; left:75%;"><i class="ph-fill ph-map-pin"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- =======================
+             VIEW: PROFILE
+             ======================= -->
+        <main id="view-profile" class="page-view" role="main" aria-label="User Profile Settings">
+            <header class="app-header" role="banner">
+                <h2>Citizen Profile</h2>
+            </header>
+
+            <div class="page-content">
+                <div class="content-wrapper align-center-content">
+                    
+                    <div class="profile-identity-card" tabindex="0" aria-label="Identity Card - Jane Doe">
+                        <div class="id-card-bg" aria-hidden="true"></div>
+                        <div class="id-card-content">
+                            <div class="p-avatar" aria-hidden="true">
+                               <div class="avatar-placeholder"><i class="ph-fill ph-user"></i></div>
+                               <div class="status-indicator"></div>
+                            </div>
+                            <div class="id-info">
+                                <h2>Jane Doe</h2>
+                                <p>jane.doe@citizen.org</p>
+                                <div class="p-badge" aria-label="Gold Trust Level Badge"><i class="ph-fill ph-star"></i> Gold Trust Level</div>
+                            </div>
+                        </div>
+                        <div class="id-stats" role="group" aria-label="Profile Statistics">
+                            <div class="id-stat"><span>Contributions</span> <strong>42</strong></div>
+                            <div class="id-stat"><span>Verified</span> <strong>38</strong></div>
+                            <div class="id-stat"><span>Impact Score</span> <strong>890</strong></div>
+                        </div>
+                    </div>
+                    
+                    <nav class="settings-group mt-4" aria-label="Profile Settings">
+                        <div class="setting-item" role="button" tabindex="0" aria-label="Open Personal Details">
+                            <div class="setting-icon"><i class="ph-fill ph-user-circle"></i></div>
+                            <div class="setting-text">
+                                <h4>Personal Details</h4>
+                                <p>Manage your account info</p>
+                            </div>
+                            <i class="ph-bold ph-caret-right ml-auto text-gray" aria-hidden="true"></i>
+                        </div>
+                        
+                        <div class="setting-item" role="button" tabindex="0" aria-label="Change Language Option">
+                            <div class="setting-icon"><i class="ph-fill ph-globe-hemisphere-west"></i></div>
+                            <div class="setting-text">
+                                <h4>Language Option</h4>
+                                <p>Current: English</p>
+                            </div>
+                            <i class="ph-bold ph-caret-right ml-auto text-gray" aria-hidden="true"></i>
+                        </div>
+                        
+                        <div class="setting-item" role="button" tabindex="0" aria-label="Open Notification Preferences">
+                            <div class="setting-icon"><i class="ph-fill ph-bell-ringing"></i></div>
+                            <div class="setting-text">
+                                <h4>Notifications</h4>
+                                <p>Email & Push alerts</p>
+                            </div>
+                            <i class="ph-bold ph-caret-right ml-auto text-gray" aria-hidden="true"></i>
+                        </div>
+                    </nav>
+                    
+                    <div class="settings-group mt-4 mb-4">
+                        <div class="setting-item logout-item" onclick="app.logout()" role="button" tabindex="0" aria-label="Log Out Account">
+                            <div class="setting-icon bg-red"><i class="ph-bold ph-sign-out"></i></div>
+                            <div class="setting-text text-red">
+                                <h4>Encrypt & Log Out</h4>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+
+        <!-- BOTTOM NAVIGATION -->
+        <nav class="bottom-nav" id="mainNav" style="display: none;" role="navigation" aria-label="Primary Mobile Menu">
+            <button class="nav-item" data-target="view-home" aria-current="page" tabindex="0">
+                <i class="ph ph-house" aria-hidden="true"></i>
+                <i class="ph-fill ph-house active-icon" aria-hidden="true"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-item" data-target="view-report" tabindex="0">
+                <i class="ph ph-plus-circle" aria-hidden="true"></i>
+                <i class="ph-fill ph-plus-circle active-icon" aria-hidden="true"></i>
+                <span>Report</span>
+            </button>
+            <button class="nav-item" data-target="view-complaints" tabindex="0">
+                <i class="ph ph-clipboard-text" aria-hidden="true"></i>
+                <i class="ph-fill ph-clipboard-text active-icon" aria-hidden="true"></i>
+                <span>Complaints</span>
+            </button>
+            <button class="nav-item" data-target="view-dashboard" tabindex="0">
+                <i class="ph ph-chart-pie-slice" aria-hidden="true"></i>
+                <i class="ph-fill ph-chart-pie-slice active-icon" aria-hidden="true"></i>
+                <span>Dash</span>
+            </button>
+            <button class="nav-item" data-target="view-profile" tabindex="0">
+                <i class="ph ph-user" aria-hidden="true"></i>
+                <i class="ph-fill ph-user active-icon" aria-hidden="true"></i>
+                <span>Profile</span>
+            </button>
+        </nav>
+
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
